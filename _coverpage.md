@@ -4,13 +4,13 @@
 
 **Dr. Dezeming**
 
-[第一册：从语言模型到智能体](/#/books/ai-agent-foundations/README)
+<a class="cover-read" href="#/books/ai-agent-foundations/README">第一册：从语言模型到智能体 · 在线阅读</a>
 
-[第二册：RAG 与上下文工程](/#/books/rag-context-rerank/README)
+<a class="cover-read" href="#/books/rag-context-rerank/README">第二册：RAG 与上下文工程 · 在线阅读</a>
 
-[第三册：Agent 工程化](/#/books/agent-engineering/README)
+<a class="cover-read" href="#/books/agent-engineering/README">第三册：Agent 工程化 · 在线阅读</a>
 
-[第四册：Agent 企业实战](/#/books/agent-enterprise-cases/README)
+<a class="cover-read" href="#/books/agent-enterprise-cases/README">第四册：Agent 企业实战 · 在线阅读</a>
 
 <a class="cover-download" href="output/ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>第一册 PDF</a>
 <a class="cover-download" href="output/rag-context-rerank.pdf" target="_blank" rel="noopener" data-router-ignore>第二册 PDF</a>
