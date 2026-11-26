@@ -16,4 +16,4 @@
 - **附录**
   - [附录 A 项目评审清单](/books/agent-enterprise-cases/appendix/appendix.md)
 
-- <a href="/output/agent-enterprise-cases.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v4-agent-enterprise-cases.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>

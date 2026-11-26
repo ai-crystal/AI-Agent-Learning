@@ -17,4 +17,4 @@
 - **附录**
   - [附录 A 上线检查表](/books/agent-engineering/appendix/appendix.md)
 
-- <a href="/output/agent-engineering.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v3-agent-engineering.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>

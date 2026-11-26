@@ -31,9 +31,12 @@ def local_target(raw: str):
 
 
 def resolve_target(md: Path, target: str) -> Path:
-    """单册侧栏使用 books/ 开头的仓库绝对路径，其余链接相对当前 md。"""
-    if target.startswith(("books/", "output/")):
-        return (ROOT / target).resolve()
+    """侧栏使用 /books/ 或 books/ 开头的站点/仓库绝对路径，其余链接相对当前 md。"""
+    if target.startswith("/"):
+        return (ROOT / target.lstrip("/")).resolve()
+    normalized = target.lstrip("/")
+    if normalized.startswith(("books/", "output/")):
+        return (ROOT / normalized).resolve()
     return (md.parent / target).resolve()
 
 

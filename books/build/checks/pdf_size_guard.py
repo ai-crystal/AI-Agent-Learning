@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_PDF = ROOT / "output" / "ai-agent-foundations.pdf"
+DEFAULT_PDF = ROOT / "output" / "v1-ai-agent-foundations.pdf"
 MIB = 1024 * 1024
 
 

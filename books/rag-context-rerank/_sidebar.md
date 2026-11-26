@@ -17,4 +17,4 @@
 - **附录**
   - [附录 A 术语与练习](/books/rag-context-rerank/appendix/appendix.md)
 
-- <a href="/output/rag-context-rerank.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v2-rag-context-rerank.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>

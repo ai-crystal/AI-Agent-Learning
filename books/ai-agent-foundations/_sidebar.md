@@ -24,4 +24,4 @@
 - **附录**
   - [附录 A 术语表](/books/ai-agent-foundations/appendix/appendix.md)
 
-- <a href="/output/ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v1-ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
