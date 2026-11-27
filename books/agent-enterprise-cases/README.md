@@ -4,7 +4,7 @@
 
 客服、合同、研发、数据、流程和知识门户，项目的难点通常不在模型，而在数据边界、审批、失败恢复和验收标准。本书用八个案例展示企业 Agent 项目真正需要处理什么。
 
-共 11 章 · 51 页
+共 11 章 · 75 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v4-agent-enterprise-cases.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
