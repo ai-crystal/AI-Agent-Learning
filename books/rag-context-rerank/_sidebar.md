@@ -13,6 +13,7 @@
 - [第 8 章　多轮对话与上下文管理](/books/rag-context-rerank/chapters/ch08.md)
 - [第 9 章　RAG 的评测](/books/rag-context-rerank/chapters/ch09.md)
 - [第 10 章　生产系统与 Agentic RAG](/books/rag-context-rerank/chapters/ch10.md)
+- [第 11 章　RAG 的安全、权限与多租户](/books/rag-context-rerank/chapters/ch11.md)
 
 - **附录**
   - [附录 A 术语与练习](/books/rag-context-rerank/appendix/appendix.md)

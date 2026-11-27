@@ -10,8 +10,10 @@
 - [第 5 章　案例：经营数据助手](/books/agent-enterprise-cases/chapters/ch05.md)
 - [第 6 章　案例：跨系统流程自动化](/books/agent-enterprise-cases/chapters/ch06.md)
 - [第 7 章　案例：内部知识门户](/books/agent-enterprise-cases/chapters/ch07.md)
-- [第 8 章　项目交付模板](/books/agent-enterprise-cases/chapters/ch08.md)
-- [第 9 章　失败、退出与治理](/books/agent-enterprise-cases/chapters/ch09.md)
+- [第 8 章　案例：销售与市场助手](/books/agent-enterprise-cases/chapters/ch08.md)
+- [第 9 章　案例：HR 与财务问答](/books/agent-enterprise-cases/chapters/ch09.md)
+- [第 10 章　项目交付模板](/books/agent-enterprise-cases/chapters/ch10.md)
+- [第 11 章　失败、退出与治理](/books/agent-enterprise-cases/chapters/ch11.md)
 
 - **附录**
   - [附录 A 项目评审清单](/books/agent-enterprise-cases/appendix/appendix.md)

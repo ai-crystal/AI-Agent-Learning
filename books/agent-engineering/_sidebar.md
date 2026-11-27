@@ -13,6 +13,7 @@
 - [第 8 章　可靠性：超时、重试与降级](/books/agent-engineering/chapters/ch08.md)
 - [第 9 章　成本、容量与部署](/books/agent-engineering/chapters/ch09.md)
 - [第 10 章　安全与运行手册](/books/agent-engineering/chapters/ch10.md)
+- [第 11 章　平台化与多租户](/books/agent-engineering/chapters/ch11.md)
 
 - **附录**
   - [附录 A 上线检查表](/books/agent-engineering/appendix/appendix.md)

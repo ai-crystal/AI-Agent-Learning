@@ -4,7 +4,7 @@
 
 原型关心“能不能答对”，生产关心“出错时会发生什么”。本书从运行时、工具契约、权限、状态、观测、评测、可靠性和安全几个层面，拆开 Agent 工程化的细节。
 
-共 10 章 · 49 页
+共 11 章 · 55 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v3-agent-engineering.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
@@ -21,6 +21,7 @@
 - [第 8 章　可靠性：超时、重试与降级](chapters/ch08.md)
 - [第 9 章　成本、容量与部署](chapters/ch09.md)
 - [第 10 章　安全与运行手册](chapters/ch10.md)
+- [第 11 章　平台化与多租户](chapters/ch11.md)
 
 ### 附录
 

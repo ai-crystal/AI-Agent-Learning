@@ -4,7 +4,7 @@
 
 当答案不在模型参数里，或者不能只靠参数回答时，系统需要找到资料、判断资料是否相关、把证据组织进上下文，并对最终答案负责。本书沿着这条链路，讲清检索增强生成、上下文管理和重排序的工程机制。
 
-共 10 章 · 58 页
+共 11 章 · 64 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v2-rag-context-rerank.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
@@ -21,6 +21,7 @@
 - [第 8 章　多轮对话与上下文管理](chapters/ch08.md)
 - [第 9 章　RAG 的评测](chapters/ch09.md)
 - [第 10 章　生产系统与 Agentic RAG](chapters/ch10.md)
+- [第 11 章　RAG 的安全、权限与多租户](chapters/ch11.md)
 
 ### 附录
 
