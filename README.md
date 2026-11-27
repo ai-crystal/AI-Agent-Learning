@@ -14,7 +14,7 @@
 
 | 册 | 书名 | 一句话 | 页数 | 在线阅读 | PDF |
 | --- | --- | --- | ---: | --- | --- |
-| 01 | [从语言模型到智能体](books/ai-agent-foundations/README.md) | 基础：从预测下一个词到 Agent 工程 | 187 | [阅读](books/ai-agent-foundations/README.md) | <a href="output/v1-ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 01 | [从语言模型到智能体](books/ai-agent-foundations/README.md) | 基础：从预测下一个词到 Agent 工程 | 192 | [阅读](books/ai-agent-foundations/README.md) | <a href="output/v1-ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
 | 02 | [RAG 与上下文工程](books/rag-context-rerank/README.md) | 知识：检索、重排序与上下文管理 | 92 | [阅读](books/rag-context-rerank/README.md) | <a href="output/v2-rag-context-rerank.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
 | 03 | [Agent 工程化](books/agent-engineering/README.md) | 运行：工具、权限、状态与可靠性 | 92 | [阅读](books/agent-engineering/README.md) | <a href="output/v3-agent-engineering.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
 | 04 | [Agent 企业实战](books/agent-enterprise-cases/README.md) | 交付：八个企业案例与项目方法 | 85 | [阅读](books/agent-enterprise-cases/README.md) | <a href="output/v4-agent-enterprise-cases.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |

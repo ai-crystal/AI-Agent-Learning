@@ -63,6 +63,33 @@ def f09_aci():
     ax.text(2, 92, "SWE-agent 的循环：命令 → 观察 → 修改", fontsize=10.15, fontweight="bold")
     save(fig, "ch09-aci.png")
 
+
+
+def f09_completion():
+    fig, ax = canvas(3.4)
+    box(ax, 2, 16, 40, 70, "", fc="white", ec="#b9b5ac")
+    ax.text(4, 81, "编辑器", fontsize=9.2, fontweight="bold")
+    ax.text(4, 72, "def total(price, rate):", fontsize=7.6, color="#333", family="monospace")
+    ax.text(4, 63, "    return price * ", fontsize=7.6, color="#333", family="monospace")
+    ax.plot([44, 44], [58, 68], color=ACCENT, lw=1.4)
+    ax.text(46, 61, "光标", fontsize=7.0, color=ACCENT, va="center")
+    ax.text(4, 51, "def tax(amount):", fontsize=7.6, color="#333", family="monospace")
+    ax.text(4, 42, "    return amount * 0.08", fontsize=7.6, color="#333", family="monospace")
+    ax.text(4, 30, "光标前是前缀，光标后是后缀", fontsize=7.2, color=GRAY)
+    box(ax, 52, 54, 44, 26, "", fc="#e7edf4", ec=ACCENT2)
+    ax.text(54, 73, "模型", fontsize=9.0, fontweight="bold")
+    ax.text(54, 64, "前缀 + 后缀 + 文件上下文", fontsize=7.4, color="#333")
+    ax.text(54, 57, "预测缺口，不是移动光标", fontsize=7.4, color="#333")
+    box(ax, 52, 22, 44, 20, "", fc="#f1f5f0", ec=ACCENT3)
+    ax.text(54, 35, "编辑器显示 ghost text", fontsize=8.0, fontweight="bold")
+    ax.text(54, 27, "Tab 接受 · Esc 拒绝 · 继续输入取消", fontsize=7.0, color="#333")
+    arrow(ax, (42, 70), (52, 66), color=ACCENT2, lw=0.9)
+    arrow(ax, (42, 45), (52, 60), color=ACCENT2, lw=0.9)
+    arrow(ax, (74, 54), (74, 42), color=ACCENT3, lw=0.9)
+    ax.text(50, 91, "一次补全：编辑器给位置，模型填内容", fontsize=8.2, color=GRAY, ha="center")
+    save(fig, "ch09-completion-cursor.png")
+
+
 if __name__ == "__main__":
-    for fn in [f09_codeact, f09_aci]:
+    for fn in [f09_codeact, f09_aci, f09_completion]:
         fn()
