@@ -4,7 +4,7 @@
 
 原型关心“能不能答对”，生产关心“出错时会发生什么”。本书从运行时、工具契约、权限、状态、观测、评测、可靠性和安全几个层面，拆开 Agent 工程化的细节。
 
-共 11 章 · 92 页
+共 11 章 · 75 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/AI-Agent-Learning/output/v3-agent-engineering.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
