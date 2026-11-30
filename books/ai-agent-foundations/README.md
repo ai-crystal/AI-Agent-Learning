@@ -6,7 +6,7 @@
 
 共 17 章 · 192 页
 
-[从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v1-ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
+[从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/AI-Agent-Learning/output/v1-ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
 ## 目录
 

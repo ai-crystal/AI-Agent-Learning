@@ -6,7 +6,7 @@
 
 共 11 章 · 92 页
 
-[从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v3-agent-engineering.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
+[从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/AI-Agent-Learning/output/v3-agent-engineering.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
 ## 目录
 
