@@ -62,11 +62,26 @@
       });
   }
 
+  /* docsify 自带的 marked 在 `**A+**。` 这种「闭括号前是符号、后面跟中文标点」时
+     不会加粗（如 **HDR10+**。），与 PDF 不一致。先把代码/公式存起来，
+     再把剩下的 **…** 换成 <strong>，让站点与 PDF 表现一致。 */
+  function fixStrong(md) {
+    var stash = [];
+    function save(s) { stash.push(s); return '\u0000' + (stash.length - 1) + '\u0000'; }
+    var text = md
+      .replace(/^```[\s\S]*?^```[ \t]*$/gm, save)
+      .replace(/`[^`\n]*`/g, save)
+      .replace(/\$\$[\s\S]*?\$\$/g, save)
+      .replace(/\$[^$\n]+\$/g, save);
+    text = text.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+    return text.replace(/\u0000(\d+)\u0000/g, function (_, i) { return stash[+i]; });
+  }
+
   injectCSS();
 
   var plugin = function (hook) {
     hook.beforeEach(function (md) {
-      return fencedDivs(md);
+      return fixStrong(fencedDivs(md));
     });
   };
 
