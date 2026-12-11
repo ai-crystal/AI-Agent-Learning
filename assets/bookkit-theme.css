@@ -1,0 +1,554 @@
+/*!
+ * bookkit-theme.css · 典籍 × 星海（书籍站点统一主题层）
+ *
+ * 用法：放在 docsify 的 vue.css 与站点内联 <style> 之后加载。
+ *   <link rel="stylesheet" href="assets/bookkit-theme.css?v=1">
+ *
+ * 原则：
+ *   - 只改视觉，不改章节 Markdown，也不改站点自己的宽度、字号与主题色。
+ *   - 古朴为骨：宣纸底、墨色字、宋体标题、朱砂印、文武线。
+ *   - 科幻与梦幻为氛围：封面星尘、同心星图、极光色晕，代码块是页面里的“夜窗”。
+ *   - 系列主题色（--theme-color）继续承担身份：封面极光、侧栏当前项、标题竖线、引用线。
+ */
+
+:root {
+  --bk-paper: #f2ead9;
+  --bk-paper-2: #ece2cd;
+  --bk-surface: #faf5ea;
+  --bk-ink: #1c1814;
+  --bk-ink-2: #463d34;
+  --bk-muted: #7b6f62;
+  --bk-line: rgba(28, 24, 20, .16);
+  --bk-line-strong: rgba(28, 24, 20, .34);
+  --bk-seal: #b23a2e;
+  --bk-seal-2: #8e2a20;
+  --bk-gold: #a07a35;
+  --bk-gold-2: #d6b46c;
+  --bk-star: #2b5f8a;
+  --bk-night: #0b1020;
+  --bk-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "SimSun", "宋体", Georgia, serif;
+  --bk-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  --bk-grain: .05;
+}
+
+/* ---------- 页面 ---------- */
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--bk-paper);
+  color: var(--bk-ink);
+  line-height: 1.85;
+}
+
+body::before {            /* 宣纸颗粒 */
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--bk-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12  0 0 0 0 .1  0 0 0 0 .08  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+::selection { background: color-mix(in srgb, var(--theme-color, #2b5f8a) 26%, transparent); }
+
+/* ---------- 侧栏 ---------- */
+
+.sidebar {
+  background-color: var(--bk-paper-2);
+  border-right: 1px solid var(--bk-line);
+}
+
+.sidebar .sidebar-nav { padding-bottom: 56px; }
+
+.sidebar ul li a {
+  color: var(--bk-ink-2);
+  padding: 3px 10px 3px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 3px 3px 0;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+
+.sidebar ul li a:hover {
+  color: var(--bk-ink);
+  background-color: color-mix(in srgb, var(--theme-color, #2b5f8a) 9%, transparent);
+  text-decoration: none;
+}
+
+.sidebar ul li.active > a {
+  color: var(--bk-ink);
+  font-weight: 600;
+  border-right-color: transparent;
+  border-left-color: var(--bk-seal);
+  background-color: color-mix(in srgb, var(--theme-color, #2b5f8a) 12%, transparent);
+}
+
+.sidebar ul li strong {   /* 分组题签，如 “01　概念篇” */
+  display: block;
+  margin: 18px 0 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bk-line);
+  color: var(--bk-muted);
+  font-family: var(--bk-serif);
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+
+.sidebar-toggle {
+  background-color: var(--bk-surface);
+  box-shadow: 0 -1px 0 var(--bk-line);
+}
+
+.sidebar-toggle span { background-color: var(--bk-ink-2); }
+
+/* ---------- 搜索（插件样式在运行时注入，这里提高一级选择器） ---------- */
+
+.sidebar .search {
+  margin-bottom: 12px;
+  padding: 10px 12px 12px;
+  border-bottom: 1px solid var(--bk-line);
+}
+
+.sidebar .search .input-wrap {
+  background-color: var(--bk-surface);
+  border: 1px solid var(--bk-line-strong);
+  border-radius: 3px;
+}
+
+.sidebar .search input {
+  color: var(--bk-ink);
+  background-color: transparent;
+}
+
+.sidebar .search input::placeholder { color: var(--bk-muted); }
+
+.sidebar .search input:focus {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-color, #2b5f8a) 35%, transparent);
+}
+
+.sidebar .search .results-panel {
+  background-color: var(--bk-surface);
+  border: 1px solid var(--bk-line);
+  box-shadow: 0 18px 40px -24px rgba(28, 24, 20, .5);
+}
+
+.sidebar .search .matching-post { border-bottom-color: var(--bk-line); }
+.sidebar .search .matching-post:last-child { border-bottom-color: transparent; }
+.sidebar .search p { color: var(--bk-ink-2); }
+.sidebar .search p.empty { color: var(--bk-muted); }
+.sidebar .search .search-keyword { color: var(--bk-seal); font-style: normal; }
+
+/* ---------- 正文 ---------- */
+
+.markdown-section { color: var(--bk-ink); }
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3,
+.markdown-section h4,
+.markdown-section h5,
+.markdown-section h6 {
+  color: var(--bk-ink);
+  font-family: var(--bk-serif);
+  letter-spacing: .04em;
+}
+
+.markdown-section h1 {
+  margin: 0 0 1.3rem;
+  padding-bottom: .5em;
+  border-bottom: 3px double var(--bk-line-strong);
+  font-size: 2.05rem;
+  line-height: 1.35;
+}
+
+.markdown-section h2 {
+  margin: 2.5rem 0 1rem;
+  padding-left: 14px;
+  border-left: 4px solid var(--theme-color, #2b5f8a);
+  font-size: 1.52rem;
+  line-height: 1.4;
+}
+
+.markdown-section h3 { margin: 2rem 0 .7rem; font-size: 1.24rem; line-height: 1.45; }
+.markdown-section h4 { margin: 1.6rem 0 .5rem; color: var(--bk-ink-2); font-size: 1.06rem; }
+
+.markdown-section a {
+  color: var(--bk-star);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--bk-star) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.markdown-section a:hover { color: var(--bk-seal); text-decoration-color: currentColor; }
+
+/* 标题里的锚点链接不当作正文链接：继承标题颜色，不加下划线 */
+.markdown-section h1 a, .markdown-section h2 a, .markdown-section h3 a,
+.markdown-section h4 a, .markdown-section h5 a, .markdown-section h6 a,
+.markdown-section h1 a span, .markdown-section h2 a span, .markdown-section h3 a span,
+.markdown-section h4 a span, .markdown-section h5 a span, .markdown-section h6 a span {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.markdown-section h1 a:hover, .markdown-section h2 a:hover, .markdown-section h3 a:hover,
+.markdown-section h4 a:hover, .markdown-section h5 a:hover, .markdown-section h6 a:hover {
+  color: var(--bk-seal);
+}
+
+.markdown-section hr { border-bottom: 1px solid var(--bk-line-strong); }
+
+.markdown-section em { color: var(--bk-ink-2); }
+
+.markdown-section blockquote {
+  margin: 1.4em 0;
+  padding: .5em 1.1em;
+  color: var(--bk-ink-2);
+  background-color: var(--bk-surface);
+  border-left: 3px solid var(--theme-color, #2b5f8a);
+  border-radius: 0 4px 4px 0;
+}
+
+.markdown-section blockquote p { font-weight: 400; }
+
+/* 表格：宣纸表头 + 细线。
+   bookkit.js 会在运行时再注入一份 <style data-bookkit>（表头底色、斑马纹、代码块底色等），
+   它排在本站点 <link> 之后，所以这些规则统一加 html 前缀提高一级优先级。 */
+html .markdown-section th {
+  background-color: var(--bk-paper-2);
+  border-color: var(--bk-line-strong);
+  color: var(--bk-ink);
+  font-family: var(--bk-serif);
+}
+
+html .markdown-section td { border-color: var(--bk-line); }
+html .markdown-section tr { border-top-color: var(--bk-line); }
+html .markdown-section tbody tr:nth-child(2n) { background-color: color-mix(in srgb, var(--bk-paper-2) 48%, transparent); }
+
+/* bookkit 的提示框：改成宣纸底 + 系列色竖线 */
+html .markdown-section .keypoint,
+html .markdown-section .note,
+html .markdown-section .box {
+  background-color: var(--bk-surface);
+  border-left-color: var(--theme-color, #2b5f8a);
+  border-radius: 0 4px 4px 0;
+  color: var(--bk-ink);
+}
+
+html .markdown-section .partintro {
+  background-color: var(--bk-paper-2);
+  border-left-color: var(--bk-gold);
+  font-family: var(--bk-serif);
+}
+
+html .markdown-section .tabcap { color: var(--bk-muted); }
+html .markdown-section figcaption { color: var(--bk-muted); }
+
+/* 行内代码：朱砂字；代码块：页面里的“夜窗” */
+html .markdown-section code {
+  background-color: var(--bk-surface);
+  border: 1px solid var(--bk-line);
+  border-radius: 3px;
+  color: var(--bk-seal-2);
+  font-family: var(--bk-mono);
+  padding: 2px 5px;
+}
+
+html .markdown-section pre {
+  background-color: #121826;
+  border: 1px solid rgba(28, 24, 20, .4);
+  border-radius: 6px;
+  box-shadow: 0 14px 30px -22px rgba(11, 16, 32, .7);
+}
+
+html .markdown-section pre > code {
+  background-color: transparent;
+  border: 0;
+  color: #e8e2d4;
+  font-family: var(--bk-mono);
+  padding: 2.2em 5px;
+}
+
+.markdown-section pre[data-lang]::after {
+  color: var(--bk-gold-2);
+  font-family: var(--bk-mono);
+  letter-spacing: .08em;
+}
+
+.markdown-section .token.comment,
+.markdown-section .token.prolog,
+.markdown-section .token.doctype,
+.markdown-section .token.cdata { color: #8b93a7; }
+.markdown-section .token.punctuation { color: #c9c2b4; }
+.markdown-section .token.property,
+.markdown-section .token.tag,
+.markdown-section .token.boolean,
+.markdown-section .token.number,
+.markdown-section .token.constant,
+.markdown-section .token.symbol { color: #e2b866; }
+.markdown-section .token.selector,
+.markdown-section .token.attr-name,
+.markdown-section .token.string,
+.markdown-section .token.char,
+.markdown-section .token.builtin { color: #9fd4b8; }
+.markdown-section .token.operator,
+.markdown-section .token.entity,
+.markdown-section .token.url { color: #8fc7e8; }
+.markdown-section .token.atrule,
+.markdown-section .token.attr-value,
+.markdown-section .token.keyword { color: #e58a7c; }
+.markdown-section .token.function,
+.markdown-section .token.class-name { color: #8fc7e8; }
+
+.markdown-section .docsify-copy-code-button {
+  background-color: rgba(250, 245, 234, .92);
+  border: 1px solid rgba(28, 24, 20, .3);
+  border-radius: 3px;
+  color: var(--bk-ink-2);
+  font-family: var(--bk-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+.markdown-section .docsify-copy-code-button:hover {
+  background-color: var(--bk-seal);
+  border-color: var(--bk-seal);
+  color: #fff;
+}
+
+/* 公式：字号与外边距沿用 bookkit.js 的统一口径，这里只防长公式横向溢出 */
+.markdown-section .katex-display { padding: .2em 0; overflow-x: auto; overflow-y: hidden; }
+
+/* 分页 */
+.markdown-section .docsify-pagination-container {
+  margin: 3.2em 0 1em;
+  padding-top: 1.4em;
+  border-top: 3px double var(--bk-line-strong);
+  font-family: var(--bk-serif);
+}
+
+.markdown-section .docsify-pagination-container a { color: var(--bk-ink); }
+.markdown-section .docsify-pagination-container .pagination-item-label { color: var(--bk-muted); letter-spacing: .16em; }
+.markdown-section .docsify-pagination-container a:hover .pagination-item-title { color: var(--bk-seal); }
+
+/* ---------- 仓库角标 ---------- */
+
+.github-corner svg {
+  color: var(--bk-paper);
+  fill: var(--theme-color, #2b5f8a);
+}
+
+.github-corner:hover svg { fill: var(--bk-seal); }
+
+/* ---------- 封面 ---------- */
+
+/* 封面：背景仍由各站点自己决定（标准站是系列色渐变，摄影站是封面照片），
+   这里只补一个不重复的深色底，避免照片类封面在宽屏上横向平铺。 */
+section.cover {
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-color: #0b1220;
+}
+
+section.cover::before {    /* 夜色与极光：叠在站点自己的封面背景之上 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 82% at 50% -12%, color-mix(in srgb, var(--theme-color, #2b5f8a) 62%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(8, 12, 24, .18) 0%, rgba(8, 12, 24, .46) 100%);
+}
+
+section.cover::after {     /* 同心星图 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .08) 0 1px, transparent 1px 72px);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 28%, transparent 76%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 28%, transparent 76%);
+}
+
+/* 星尘：单独一层，缓慢呼吸；文字在它上层，不影响阅读 */
+section.cover .cover-main::after {
+  content: "";
+  position: absolute;
+  inset: -40vh -30vw;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 12% 18%, rgba(255, 255, 255, .95), transparent 60%),
+    radial-gradient(10px 10px at 12% 18%, rgba(255, 255, 255, .16), transparent 70%),
+    radial-gradient(2px 2px at 24% 62%, rgba(255, 255, 255, .8), transparent 60%),
+    radial-gradient(2.4px 2.4px at 37% 30%, rgba(255, 255, 255, .85), transparent 60%),
+    radial-gradient(1.6px 1.6px at 46% 78%, rgba(255, 255, 255, .7), transparent 60%),
+    radial-gradient(3.2px 3.2px at 58% 17%, rgba(255, 255, 255, .95), transparent 60%),
+    radial-gradient(11px 11px at 58% 17%, rgba(255, 255, 255, .16), transparent 70%),
+    radial-gradient(1.8px 1.8px at 66% 52%, rgba(255, 255, 255, .75), transparent 60%),
+    radial-gradient(2.6px 2.6px at 78% 26%, rgba(255, 255, 255, .9), transparent 60%),
+    radial-gradient(9px 9px at 78% 26%, rgba(255, 255, 255, .14), transparent 70%),
+    radial-gradient(1.6px 1.6px at 86% 68%, rgba(255, 255, 255, .7), transparent 60%),
+    radial-gradient(2.2px 2.2px at 89% 40%, rgba(255, 255, 255, .85), transparent 60%),
+    radial-gradient(1.5px 1.5px at 11% 84%, rgba(255, 255, 255, .65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 31% 86%, rgba(255, 255, 255, .6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 72% 84%, rgba(255, 255, 255, .6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 52% 44%, rgba(255, 255, 255, .5), transparent 60%),
+    radial-gradient(1.3px 1.3px at 18% 40%, rgba(255, 255, 255, .55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 41% 16%, rgba(255, 255, 255, .5), transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 82%, rgba(255, 255, 255, .5), transparent 60%);
+  animation: bk-twinkle 7s ease-in-out infinite alternate;
+}
+
+@keyframes bk-twinkle {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+section.cover .cover-main {
+  position: relative;
+  z-index: 2;
+  max-width: 940px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 24px;
+  text-align: center;
+}
+
+section.cover .cover-main::before {   /* 藏书印 */
+  content: "典";
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 28px;
+  background-color: var(--bk-seal);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px rgba(250, 245, 234, .55), 0 8px 20px -10px rgba(0, 0, 0, .7);
+  color: #faf5ea;
+  font-family: var(--bk-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 44px;
+}
+
+section.cover .cover-main h1,
+section.cover .cover-main h1 a,
+section.cover .cover-main h1 a span {
+  color: #faf5ea !important;
+  font-family: var(--bk-serif) !important;
+  font-size: clamp(2.3rem, 6.4vw, 4rem) !important;
+  font-weight: 700;
+  letter-spacing: .12em !important;
+  text-decoration: none !important;
+  text-wrap: balance;
+}
+
+section.cover .cover-main h1 {
+  position: relative;
+  margin: 0;
+  padding-bottom: 24px;
+  line-height: 1.25;
+}
+
+section.cover .cover-main h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 84px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--bk-gold-2), transparent);
+}
+
+section.cover .cover-main blockquote {
+  margin: 24px auto 0;
+  padding: 0;
+  max-width: 34em;
+  border: 0 !important;
+  background: none !important;
+}
+
+section.cover .cover-main blockquote p {
+  color: rgba(250, 245, 234, .88) !important;
+  font-family: var(--bk-serif);
+  font-size: clamp(1rem, 1.6vw, 1.18rem) !important;
+  letter-spacing: .06em;
+  line-height: 1.9;
+}
+
+section.cover .cover-main p {
+  color: rgba(250, 245, 234, .72) !important;
+  letter-spacing: .08em;
+}
+
+section.cover .cover-main p strong {
+  color: #faf5ea !important;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+section.cover .cover-main > p:last-child,
+section.cover .cover-main p.cover-links { margin-top: 36px; }
+
+section.cover .cover-main > p:last-child a,
+section.cover .cover-main p.cover-links a {
+  display: inline-block;
+  margin: 6px 8px;
+  padding: 12px 30px;
+  border: 1px solid rgba(250, 245, 234, .6) !important;
+  border-radius: 3px;
+  background: transparent !important;
+  color: #faf5ea !important;
+  font-size: .92rem;
+  letter-spacing: .2em;
+  text-decoration: none !important;
+  transition: background-color .25s, border-color .25s, color .25s, transform .25s;
+}
+
+section.cover .cover-main > p:last-child a:first-child,
+section.cover .cover-main p.cover-links a:first-child {
+  background: var(--bk-seal) !important;
+  border-color: var(--bk-seal) !important;
+}
+
+section.cover .cover-main > p:last-child a:hover,
+section.cover .cover-main p.cover-links a:hover {
+  background: rgba(250, 245, 234, .16) !important;
+  border-color: #faf5ea !important;
+  transform: translateY(-1px);
+}
+
+section.cover .cover-main > p:last-child a:first-child:hover,
+section.cover .cover-main p.cover-links a:first-child:hover {
+  background: #c5463a !important;
+  border-color: #c5463a !important;
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 768px) {
+  .markdown-section h1 { font-size: 1.72rem; }
+  .markdown-section h2 { font-size: 1.34rem; }
+  .markdown-section h3 { font-size: 1.14rem; }
+  section.cover .cover-main { padding: 0 18px; }
+  section.cover .cover-main::before { margin-bottom: 22px; }
+  section.cover .cover-main::after { inset: -30vh -6vw; }
+  section.cover .cover-main > p:last-child a,
+  section.cover .cover-main p.cover-links a { padding: 11px 22px; letter-spacing: .14em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar ul li a,
+  section.cover .cover-main > p:last-child a,
+  section.cover .cover-main p.cover-links a { transition: none; }
+
+  section.cover .cover-main::after { animation: none; }
+}
