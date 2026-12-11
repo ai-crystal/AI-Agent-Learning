@@ -4,7 +4,7 @@
 
 这是一本面向零前端、零后端、零机器学习基础读者的 AI Agent 技术书。全书从语言模型的能力边界讲起，逐步走到 ReAct、工具调用、记忆、上下文工程、代码与 GUI、Harness、多 Agent、训练、评测与安全。
 
-共 17 章 · 158 页
+共 17 章
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/AI-Agent-Learning/output/v1-ai-agent-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
